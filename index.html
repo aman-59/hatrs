@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reshape to Recover: Damage-Aware Reconfiguration of a Hybrid Aerial Robot</title>
+  <meta name="description" content="HATRS, a hybrid aerial-terrestrial robot that reshapes itself in flight to recover from unknown propeller damage.">
+  <meta property="og:title" content="Reshape to Recover: Damage-Aware Reconfiguration of a Hybrid Aerial Robot">
+  <meta property="og:description" content="HATRS, a hybrid aerial-terrestrial robot that reshapes itself in flight to recover from unknown propeller damage.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --text: #4a4a4a; --head: #363636; --mute: #7a7a7a; --line: #dbdbdb; --link: #2a5db0; --band: #f5f5f5; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #fff; color: var(--text); font: 17px/1.65 "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+    h1, h2, h3 { color: var(--head); line-height: 1.25; margin: 0; }
+    p { margin: 0 0 1em; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img, video { display: block; max-width: 100%; height: auto; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 48px 0; }
+    section.band { background: var(--band); }
+    .section-title { font-size: 1.9rem; font-weight: 600; text-align: center; margin-bottom: 28px; }
+    .caption { font-size: 15px; color: var(--mute); text-align: center; margin-top: 10px; }
+    .justify { text-align: justify; }
+    @media (max-width: 600px) { .justify { text-align: left; } }
+    .vid { background: #000; border-radius: 6px; overflow: hidden; }
+    .vid video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .drawing { background: #fff; border: 1px solid #e5e5e5; border-radius: 6px; padding: 10px; display: grid; place-items: center; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+  <!-- Title -->
+  <style>
+    .hero { padding: 64px 0 28px; text-align: center; }
+    .hero h1 { font-size: clamp(30px, 4.6vw, 42px); font-weight: 700; max-width: 880px; margin: 0 auto 14px; }
+    .hero .project { font-size: 1.2rem; color: var(--mute); margin-bottom: 22px; }
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; background: #363636; color: #fff; border-radius: 999px; padding: 9px 20px; font-size: 16px; font-weight: 500; min-height: 44px; }
+    .btn:hover { background: #222; text-decoration: none; }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+  </style>
+  <header class="hero">
+    <div class="container">
+      <h1>Reshape to Recover: Damage-Aware Reconfiguration of a Hybrid Aerial Robot</h1>
+      <p class="project">HATRS: Hybrid Aerial-Terrestrial Robotic System</p>
+      <div class="buttons">
+        <a class="btn" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>Video</a>
+        <a class="btn" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg>Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Teaser -->
+  <section style="padding-top: 8px">
+    <div class="container">
+      <div class="vid"><video src="static/videos/teaser.mp4" poster="static/images/teaser.jpg" autoplay muted loop playsinline aria-label="HATRS changing shape in mid-air, simulation"></video></div>
+      <p class="caption">HATRS changing shape in mid-air (simulation).</p>
+    </div>
+  </section>
+
+  <!-- Objective -->
+  <style>
+    .objective p.lead { font-size: 1.3rem; font-weight: 600; color: var(--head); text-align: center; max-width: 760px; margin: 0 auto 18px; line-height: 1.4; }
+    .objective .body { max-width: 820px; margin: 0 auto; }
+    .scope { text-align: center; font-size: 15.5px; color: var(--mute); margin: 6px 0 0; }
+    .scope b { color: var(--head); font-weight: 600; }
+  </style>
+  <section class="band objective" id="objective">
+    <div class="container">
+      <h2 class="section-title">Research Objective</h2>
+      <p class="lead">Recover from unknown propeller damage by reshaping the robot in flight.</p>
+      <div class="body">
+        <p class="justify">A single damaged propeller ends a quadrotor’s mission: fault-tolerant controllers cannot move the rotors, so the vehicle survives only by spinning and giving up yaw. HATRS can move and tilt its rotors in flight. The robot identifies the damaged arm and the extent of thrust loss from onboard RPM and IMU data, selects the shape with the largest control margin, and reshapes in flight to regain full attitude control, including yaw.</p>
+        <p class="scope"><b>Scope:</b> one damaged arm &nbsp;·&nbsp; 0–100% thrust loss &nbsp;·&nbsp; hover and slow flight</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video -->
+  <style>
+    .yt { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; overflow: hidden; }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  </style>
+  <section id="video">
+    <div class="container">
+      <h2 class="section-title">Video</h2>
+      <div class="yt">
+        <iframe src="https://www.youtube-nocookie.com/embed/x2SKsJ6NRoQ?rel=0" title="HATRS video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+      <p class="caption"><a href="https://www.youtube.com/watch?v=x2SKsJ6NRoQ">Watch on YouTube</a></p>
+    </div>
+  </section>
+
+  <!-- Gap -->
+  <style>
+    table { width: 100%; border-collapse: collapse; font-size: 16px; }
+    th { text-align: left; color: var(--head); font-weight: 600; padding: 10px 12px; border-top: 2px solid var(--head); border-bottom: 1px solid var(--head); }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr.ours td { font-weight: 600; color: var(--head); background: #eef3fb; border-bottom: 2px solid var(--head); }
+    .gap td:first-child { width: 40%; }
+    @media (max-width: 600px) {
+      .gap thead { display: none; }
+      .gap table { border-top: 2px solid var(--head); }
+      .gap tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+      .gap td, .gap td:first-child { display: block; width: auto; border: 0; padding: 1px 0; }
+      .gap td:first-child { color: var(--head); font-weight: 600; }
+      .gap tr.ours { background: #eef3fb; padding: 10px 12px; border-bottom: 2px solid var(--head); }
+      .gap tr.ours td { background: none; border: 0; }
+    }
+  </style>
+  <section class="band gap" id="gap">
+    <div class="container">
+      <h2 class="section-title">Gap in Existing Work</h2>
+      <p style="text-align:center; max-width:720px; margin:0 auto 24px">Existing controllers change how hard the rotors push. A morphing robot can also change where the rotors sit and where they point.</p>
+      <table>
+        <thead><tr><th>Approach</th><th>Limitation</th></tr></thead>
+        <tbody>
+          <tr><td>Fixed-frame fault-tolerant control</td><td>Survives rotor loss, but gives up yaw</td></tr>
+          <tr><td>Tilt-rotor fault tolerance</td><td>Keeps yaw, but rotor positions are fixed, with little roll and pitch margin</td></tr>
+          <tr><td>Morphing fault recovery on M4</td><td>Simulation only</td></tr>
+          <tr><td>Generalist multirotor policy</td><td>One policy for many multirotors, but each body stays fixed within an episode</td></tr>
+          <tr class="ours"><td>This work</td><td>Identifies unknown damage and reshapes in flight, on real hardware</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <style>
+    .steps { list-style: none; counter-reset: s; padding: 0; margin: 0 auto; max-width: 820px; }
+    .steps li { display: grid; grid-template-columns: 36px 1fr; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .steps li::before { counter-increment: s; content: counter(s); width: 26px; height: 26px; border-radius: 50%; background: #363636; color: #fff; font-size: 14px; font-weight: 600; display: grid; place-items: center; margin-top: 2px; }
+    .steps b { color: var(--head); }
+    .shapes { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 12px; margin-top: 30px; align-items: stretch; }
+    .shapes figure { margin: 0; display: flex; flex-direction: column; }
+    .shapes .drawing { flex: 1; }
+    .shapes figcaption { text-align: center; font-size: 14px; color: var(--mute); margin-top: 6px; }
+    @media (max-width: 760px) { .shapes { grid-template-columns: 1fr 1fr 1fr; } .shapes figure:first-child { grid-column: 1 / -1; } }
+  </style>
+  <section id="approach">
+    <div class="container">
+      <h2 class="section-title">Approach</h2>
+      <ol class="steps">
+        <li><span><b>Detect.</b> Identify the damaged arm and the thrust lost from onboard RPM and IMU data.</span></li>
+        <li><span><b>Choose.</b> Select the shape with the largest control margin at hover from an offline damage-to-shape map.</span></li>
+        <li><span><b>Recover.</b> First stabilise with yaw given up, then reshape in flight so yaw control returns and the spin stops.</span></li>
+      </ol>
+      <p style="max-width:820px; margin:16px auto 0">The method uses only arm swing and duct tilt, so it applies to any morphing quadrotor with these joints.</p>
+      <div class="shapes">
+        <figure><div class="drawing"><img src="static/images/layouts.png" width="1000" height="360" alt="Top view of the X, H and T arm layouts"></div><figcaption>X, H and T layouts (top view)</figcaption></figure>
+        <figure><div class="vid"><video src="static/videos/hover-X.mp4" poster="static/images/hover-X.jpg" muted loop playsinline preload="none" aria-label="Hover in X layout"></video></div><figcaption>X: most stable</figcaption></figure>
+        <figure><div class="vid"><video src="static/videos/hover-H.mp4" poster="static/images/hover-H.jpg" muted loop playsinline preload="none" aria-label="Hover in H layout"></video></div><figcaption>H: narrower</figcaption></figure>
+        <figure><div class="vid"><video src="static/videos/hover-T.mp4" poster="static/images/hover-T.jpg" muted loop playsinline preload="none" aria-label="Hover in T layout"></video></div><figcaption>T</figcaption></figure>
+      </div>
+      <p class="caption">Shapes available in flight, with simulation clips.</p>
+    </div>
+  </section>
+
+  <!-- Metrics -->
+  <style>
+    .metrics table { max-width: 820px; margin: 0 auto; }
+    .metrics td:first-child { width: 26%; font-weight: 600; color: var(--head); }
+    .metrics tr:first-child td { border-top: 2px solid var(--head); }
+    @media (max-width: 600px) { .metrics tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); } .metrics td, .metrics td:first-child { display: block; width: auto; border: 0 !important; padding: 1px 0; } .metrics table { border-top: 2px solid var(--head); } }
+  </style>
+  <section class="band metrics" id="metrics">
+    <div class="container">
+      <h2 class="section-title">Metrics of Evaluation</h2>
+      <table>
+        <tbody>
+          <tr><td>Damage cases</td><td>Each of the four arms at several thrust-loss levels, emulated and physical (trimmed or detached propellers)</td></tr>
+          <tr><td>Metrics</td><td>Detection delay, recovery time, attitude error, altitude lost, yaw retained</td></tr>
+          <tr><td>Baselines</td><td>Fixed shape, pre-set shape, oracle, switched controllers</td></tr>
+          <tr><td>Ablation</td><td>Tilt only, swing only, both</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Iteration 1 -->
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; }
+    .two ul { margin: 0 0 1em; padding-left: 20px; }
+    .two li { margin-bottom: 6px; }
+    .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pics img { border: 1px solid #e5e5e5; border-radius: 6px; }
+    @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  </style>
+  <section id="iteration-1">
+    <div class="container">
+      <h2 class="section-title">Iteration 1: MORPHOBOT</h2>
+      <div class="two">
+        <div>
+          <p>Built and tested.</p>
+          <ul>
+            <li>A drone and a rover in one body: four ducted propellers moved by HerkuleX servos</li>
+            <li>Coaxial wheel and propeller mounting</li>
+          </ul>
+          <p style="border-top:1px solid var(--line); padding-top:14px; margin:0"><b style="color:var(--head)">Iteration 2 (HATRS):</b> 3-DOF joint per arm (yaw, pitch, roll).</p>
+        </div>
+        <figure style="margin:0">
+          <div class="pics">
+            <img src="static/images/morphobot-top.jpg" width="500" height="445" alt="MORPHOBOT in drone mode, top view">
+            <img src="static/images/morphobot-rover.jpg" width="500" height="443" alt="MORPHOBOT in rover mode">
+          </div>
+          <p class="caption">Drone mode (top view) and rover mode.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform -->
+  <style>
+    .platform .grid { margin-top: 24px; }
+    .cad { max-width: 720px; margin: 0 auto 14px; border-radius: 6px; overflow: hidden; }
+    .figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .figs figure { margin: 0; display: flex; flex-direction: column; }
+    .figs .drawing { flex: 1; aspect-ratio: 4 / 3; padding: 8px; }
+    .figs .drawing img { max-height: 100%; width: auto; object-fit: contain; }
+    .figs figcaption { font-size: 14px; color: var(--mute); text-align: center; margin-top: 4px; }
+    @media (max-width: 760px) { .figs { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <section class="band platform" id="platform">
+    <div class="container">
+      <h2 class="section-title">The Platform: Three Joints per Arm</h2>
+      <p style="text-align:center; max-width:720px; margin:0 auto">The yaw joint swings each arm; the pitch and roll joints tilt its duct. The same ducts act as propellers in flight and as wheels on the ground.</p>
+      <div class="grid">
+        <div class="cad"><img src="static/images/hatrs-cad.jpg" width="1421" height="892" alt="CAD render of HATRS with four ducted arms"></div>
+        <div class="figs">
+          <figure><div class="drawing"><img src="static/images/flight-mode.png" width="600" height="431" alt="Flight mode"></div><figcaption>Flight</figcaption></figure>
+          <figure><div class="drawing"><img src="static/images/drive-mode.png" width="460" height="441" alt="Driving mode"></div><figcaption>Driving</figcaption></figure>
+          <figure><div class="drawing"><img src="static/images/arm.png" width="580" height="406" alt="One arm"></div><figcaption>One arm</figcaption></figure>
+          <figure><div class="drawing"><img src="static/images/arm-switch.png" width="540" height="509" alt="Switching from flight to driving"></div><figcaption>Flight to driving</figcaption></figure>
+        </div>
+      </div>
+      <p class="caption">HATRS (iteration 2): CAD and mechanism drawings.</p>
+    </div>
+  </section>
+
+  <!-- Also possible -->
+  <style>
+    .clips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .clips figure { margin: 0; }
+    .clips figcaption { font-size: 14px; color: var(--mute); text-align: center; margin-top: 6px; line-height: 1.4; }
+    .more { columns: 2 22em; column-gap: 40px; margin: 28px auto 0; max-width: 860px; padding-left: 20px; }
+    .more li { margin-bottom: 8px; break-inside: avoid; }
+    @media (max-width: 760px) { .clips { grid-template-columns: 1fr 1fr; gap: 12px; } }
+  </style>
+  <section id="also-possible">
+    <div class="container">
+      <h2 class="section-title">Also Possible on the Same Robot</h2>
+      <p style="text-align:center">Behaviours already running in simulation.</p>
+      <div class="clips">
+        <figure><div class="vid"><video src="static/videos/ground-takeoff.mp4" poster="static/images/ground-takeoff.jpg" muted loop playsinline preload="none" aria-label="Drive, fold the ducts, take off"></video></div><figcaption>Drive, fold the ducts, take off</figcaption></figure>
+        <figure><div class="vid"><video src="static/videos/wheel-drive.mp4" poster="static/images/wheel-drive.jpg" muted loop playsinline preload="none" aria-label="Driving on the duct-wheels"></video></div><figcaption>Driving on the duct-wheels</figcaption></figure>
+        <figure><div class="vid"><video src="static/videos/vector-move.mp4" poster="static/images/vector-move.jpg" muted loop playsinline preload="none" aria-label="Thrust vectoring with a level body"></video></div><figcaption>Thrust vectoring with a level body</figcaption></figure>
+        <figure><div class="vid"><video src="static/videos/dash.mp4" poster="static/images/dash.jpg" muted loop playsinline preload="none" aria-label="Fast dash in flight"></video></div><figcaption>Fast dash in flight</figcaption></figure>
+        <figure><div class="vid"><video src="static/videos/yaw-spin.mp4" poster="static/images/yaw-spin.jpg" muted loop playsinline preload="none" aria-label="Yaw spin in hover"></video></div><figcaption>Yaw spin in hover</figcaption></figure>
+        <figure><div class="vid"><video src="static/videos/hybrid-front.mp4" poster="static/images/hybrid-front.jpg" muted loop playsinline preload="none" aria-label="Front ducts as wheels"></video></div><figcaption>Front ducts as wheels</figcaption></figure>
+        <figure><div class="vid"><video src="static/videos/hybrid-left.mp4" poster="static/images/hybrid-left.jpg" muted loop playsinline preload="none" aria-label="Left ducts as wheels"></video></div><figcaption>Left ducts as wheels</figcaption></figure>
+        <figure><div class="vid"><video src="static/videos/hybrid-roll60.mp4" poster="static/images/hybrid-roll60.jpg" muted loop playsinline preload="none" aria-label="Ducts rolled to 60 degrees"></video></div><figcaption>Ducts rolled to 60°</figcaption></figure>
+      </div>
+      <ul class="more">
+        <li>Narrow H layout to pass through gaps</li>
+        <li>Long stretches on wheels to save battery</li>
+        <li>Driving on walls and steep slopes, with some ducts as wheels</li>
+        <li>Climbing steps, with the propellers taking weight off the wheels</li>
+        <li>Falling back to ground mode when flight fails</li>
+        <li>Damage beyond propulsion, and flight after a crash</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <style>
+    .contact { text-align: center; }
+    .contact p { margin: 0 0 6px; font-size: 17px; }
+    .contact b { color: var(--head); font-weight: 600; display: inline-block; min-width: 4.5em; text-align: right; margin-right: 8px; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0 30px; text-align: center; font-size: 14px; color: var(--mute); }
+  </style>
+  <section class="band contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <p><b>Email</b><a href="mailto:aman.balaji13@gmail.com">aman.balaji13@gmail.com</a></p>
+      <p><b>Phone</b><a href="tel:+918591665502">+91 85916 65502</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">HATRS · Hybrid Aerial-Terrestrial Robotic System</div>
+  </footer>
+
+  <script>
+    // Play looping clips only while they are on screen; show controls if autoplay is blocked.
+    (function () {
+      var vids = Array.prototype.slice.call(document.querySelectorAll('video'));
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function controls(v) { v.controls = true; }
+      if (still) { vids.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); controls(v); }); return; }
+      if (!('IntersectionObserver' in window)) { vids.forEach(controls); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () { controls(v); }); }
+          else { v.pause(); }
+        });
+      }, { rootMargin: '120px' });
+      vids.forEach(function (v) { io.observe(v); });
+    })();
+  </script>
+</body>
+</html>
